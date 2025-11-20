@@ -23,8 +23,36 @@ Complete the program to print the first 10 elements of the sequences! For arithm
 
 #include <stdio.h>
 
+double arithmetic_seq(int n, double start, double diff){
+    //an=an-1+d
+    if (n==1)
+     return start;
+    else{
+     return diff+arithmetic_seq(n-1,start,diff);
+    }
+}
+
+double geom_seq(int n, double start, double q){
+  if (n==1)
+   return start;
+  else if (q==0)
+   return printf("Error");
+  else 
+   return q*geom_seq(n-1,start,q);
+}
+
+
+
 int main(){
 
+  for(int j=1; j<11; j++){
+    printf("%.lf ", arithmetic_seq(j,1,5));
+  }
+  printf("\n");
+  for(int i=1; i<11; i++){
+    printf("%.lf ", geom_seq(i,2,2));
+  }
+  printf("\n");
 
   return 0;
 }
